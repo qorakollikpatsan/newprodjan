@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>home page</title>
+</head>
+<body>
+<p>Bu home sahifasi</p>
+    <h1>Welcome to home page</h1>
+
+    {% if user.is_authenticated %}
+        <p>Hozircha siz tizimdasiz, xush kelibsiz, {{ user.username }}!</p>
+
+        <a href="{% url 'profile' %}">Profilga o'tish</a> <br>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Tizimni tark etish (Logout)</button>
+        </form>
+
+    {% else %}
+        <p>Siz tizimga kirmagansiz. Quyidagi havolani bosing:</p>
+        <p>Akkountingiz bor: <a href="{% url 'login' %}">Tizimga kirish</a></p>
+        <p>Akkountingiz yo'q: <a href="{% url 'register' %}">Ro'yxatdan o'tish</a></p>
+    {% endif %}
+
+    <hr>
+
+    <h3>Postlar ro'yxati:</h3>
+    {% for p in post %}
+        <h2>{{ p.title }}</h2>
+        <p>{{ p.content }}</p>
+    {% empty %}
+        <p>Hozircha hech qanday aktiv post yo'q.</p>
+    {% endfor %}
+
+    <hr>
+
+
+    <a href="{% url 'adress' %}">Manzil sahifasi</a><br>
+    <a href="{% url 'ism' %}">Ism sahifasi</a><br>
+    <a href="{% url 'postlar' %}">Barcha postlar</a> <br>
+</body>
+</html>

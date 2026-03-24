@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% for post in postlar  %}
+<p> {{ post.title }}</p>
+<p> {{ post.content }}</p>
+
+{% empty %}
+<h1> Bu yerda postlar yoq</h1>
+{% endfor %}
+</body>
+</html>
